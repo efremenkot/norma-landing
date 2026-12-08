@@ -5,8 +5,8 @@
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Куда приходят заявки. Чтобы сменить адрес, измените обе константы. */
-  const FORM_ENDPOINT = "https://formsubmit.co/ajax/efremenko.workspace@gmail.com";
+  /* Куда приходят заявки. Endpoint создаётся в личном кабинете Formcarry. */
+  const FORM_ENDPOINT = "https://formcarry.com/s/dZHGkzrYZLZ";
   const CONTACT_EMAIL = "efremenko.workspace@gmail.com";
 
   /* ---------- Header, progress, mobile menu ---------- */
@@ -330,10 +330,6 @@
             plan: plan || "Не выбран",
             consent: "Да",
             source: window.location.href,
-            _subject: `Новая заявка: ${name} — НОРМА`,
-            _template: "table",
-            _captcha: "false",
-            _replyto: email,
             _honey: honey ? honey.value : "",
           }),
         });
@@ -345,8 +341,8 @@
           data = {};
         }
 
-        if (!response.ok || String(data.success).toLowerCase() === "false") {
-          throw new Error(data.message || `FormSubmit: HTTP ${response.status}`);
+        if (!response.ok || (data.status && data.status !== "success")) {
+          throw new Error(data.message || `Formcarry: HTTP ${response.status}`);
         }
 
         if (successEmail) successEmail.textContent = email;
